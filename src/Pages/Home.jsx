@@ -1,14 +1,16 @@
-import Nav from "../Componenets/nav"
-import Hero from "../Componenets/hero"
+import Nav from "../Components/nav"
+import Hero from "../Components/hero"
+import Footer from "../Components/footer"
 
 const Home = () => {
 
     return (
         <>
-            <div className="px-12 lg:px-30 h-screen w-full flex flex-col gap-20">
+            <div className="px-12 lg:px-30 w-full flex flex-col gap-5 bg-(--bg)">
                 <Nav/>
                 <Hero/>
             </div>
+            <Footer/>
         </>
     )
 }

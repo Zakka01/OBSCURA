@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 const useFetch = (url) => {
 
     const [data, setData] = useState([])
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         if (!url) return;
@@ -18,20 +19,22 @@ const useFetch = (url) => {
                     const errorBody = await response.text();
                     throw new Error(`HTTP ${response.status}: ${errorBody}`);
                 }
-                else {
-                    const result = await response.json()
-                    setData(result)
-                }
+
+                const result = await response.json()
+                setData(result)
+
             }
             catch (err){
                 console.error(err)
+            }finally{
+                setLoading(false)
             }
         }
 
         getImages()
     }, [url])
 
-    return data
+    return [data, loading];
 }
 
 export default useFetch

@@ -32,9 +32,14 @@ const Nav = () => {
         }
     ]
 
+
+    const handleSbmitImage = () => {
+        // XXXXXXXXXXX
+    }
+
     return (
         <>
-            <header className="relative top-5 h-20 w-full flex items-center font-mono text-sm font-medium uppercase whitespace-nowrap">
+            <header className="relative top-0 h-20 w-full flex items-center font-mono text-sm font-medium uppercase whitespace-nowrap">
                     {/* Desktop Navbar */}
                     <div className="hidden lg:flex w-full justify-between items-center">
 
@@ -44,46 +49,43 @@ const Nav = () => {
                             <img onClick={() => navigate("/")} className="h-6 w-6 cursor-pointer" src={un} alt="" />
 
                             <h3>/</h3>
-                            <ul className="flex text-neutral-800 flex-row items-center justify-center gap-5 text-[12px]">
+                            <ul className="flex text-neutral-800 flex-row items-center justify-center gap-5 text-[12px] lg:text-[10px] xl:text-[11px]">
                                 {Menu.map((item) => (
-                                    <li key={item.id} onClick={() => navigate(item.link)} className="cursor-pointer text-neutral-900 hover:text-[#ed4f00] divide-neutral-300" >{item.where}</li>
+                                    <li key={item.id} onClick={() => navigate(item.link)} className="cursor-pointer text-neutral-900 hover:text-(--orange-primary) divide-neutral-300" >{item.where}</li>
                                 ))}
                             </ul>
                         </div>
 
                                 
                         <div className="flex flex-row justify-end gap-3 items-center text-[12px]">
-                            <button onClick={() => {
-                                        navigate("/Login", {
-                                            state: {
-                                                backgroundLocation: location
-                                        }})}}
-                                className="bg-orange-600 shadow-2xl px-5 py-2 text-cyan-100 cursor-pointer hover:bg-orange-700 hover:text-neutral-100 duration-700">
+                            <button 
+                                onClick={() => {navigate("/Login")}}
+                                className="bg-(--orange-primary) shadow-2xl px-6 py-2 cursor-pointer hover:bg-(--orange-hover) text-neutral-100 duration-200">
                                     Log In
                             </button>
                             
-                            <button className="px-4 py-2 text-neutral-700 cursor-pointer border border-neutral-600 hover:border-[#ed4f00] hover:text-[#ed4f00] duration-500">Submit an image</button>
+                            <button onClick={handleSbmitImage} className="px-4 py-2 text-neutral-700 cursor-pointer border border-neutral-600 hover:border-(--orange-primary) hover:text-(--orange-primary) duration-500">Submit an image</button>
                         </div>
 
                     </div>
 
+
+
+
                     {/* Mobile Navbar */}
-                    <div className="w-full lg:hidden flex flex-row justify-between">
+                    <div className="w-full lg:hidden flex flex-row justify-between items-center">
 
                         <div className="flex justify-start"> 
-
                             {/* logo */}
                             <img className="h-6 w-6" src={un} alt="" />
 
                         </div>
 
                                 
-                        <div className="flex justify-end text-[12px]">
-                             <button className="bg-[#ed4f00] px-5 py-2 text-cyan-100 cursor-pointer hover:bg-cyan-700 hover:text-neutral-100 duration-700">Log In</button>
+                        <div className="flex justify-end text-[10px]">
+                             <button className="bg-(--orange-primary) px-5 py-2 text-(--text) cursor-pointer hover:text-neutral-100 duration-700">Log In</button>
                         </div>
-
                     </div>
-
 
             </header>
         </>
