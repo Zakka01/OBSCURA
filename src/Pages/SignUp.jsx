@@ -63,8 +63,6 @@ function Form() {
                     >
                     SIGN UP
                 </button>
-
-            
                 <p className="text-[14px] font-helvetica text-neutral-700 tracking-tight">By joining, you agree to the <span className="underline text-neutral-600">Terms</span> and <span className="underline text-neutral-600">Privacy Policy</span></p>
             </div>
         </form>

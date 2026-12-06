@@ -1,5 +1,6 @@
 import React from "react";
 import un from "../assets/unsplash.png"
+import upload from "@/assets/upload.svg"
 import { useLocation, useNavigate } from "react-router";
 
 
@@ -60,11 +61,19 @@ const Nav = () => {
                         <div className="flex flex-row justify-end gap-3 items-center text-[12px]">
                             <button 
                                 onClick={() => {navigate("/Login")}}
-                                className="bg-(--orange-primary) shadow-2xl px-6 py-2 cursor-pointer hover:bg-(--orange-hover) text-neutral-100 duration-200">
+                                className="bg-(--orange-primary) uppercase shadow-2xl px-6 py-2 cursor-pointer hover:bg-(--orange-hover) text-neutral-100 duration-200">
                                     Log In
                             </button>
                             
-                            <button onClick={handleSbmitImage} className="px-4 py-2 text-neutral-700 cursor-pointer border border-neutral-600 hover:border-(--orange-primary) hover:text-(--orange-primary) duration-500">Submit an image</button>
+                            <button
+                             onClick={handleSbmitImage}
+                             className="px-4 py-2 text-neutral-900 font-medium cursor-pointer border border-neutral-900 flex flex-row
+                                        justify-center items-center gap-2 hover:opacity-60 duration-200 uppercase">
+                                        <img className="h-4 opacity-80" src={upload} alt="" />
+                                        <p>
+                                            Upload Image
+                                        </p>
+                            </button>
                         </div>
 
                     </div>
