@@ -1,8 +1,16 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import LoginImage from "@/assets/LoginImage.jpg"
 import HomeIcon from "@/assets/homeicon.svg"
+import Reveal from "@/components/Reveal";
 
+const PASSWORD_RULES = [
+    { id: "length", label: "At least 8 characters", test: (pw) => pw.length >= 8 },
+    { id: "upper", label: "At least One uppercase letter", test: (pw) => /[A-Z]/.test(pw) },
+    { id: "lower", label: "At least One lowercase letter", test: (pw) => /[a-z]/.test(pw) },
+    { id: "number", label: "At least One number", test: (pw) => /\d/.test(pw) },
+    { id: "special", label: "At least One special character", test: (pw) => /[^A-Za-z0-9]/.test(pw) },
+];
 
 
 const Login = () => {
@@ -19,15 +27,6 @@ const Login = () => {
         setUserEmail(emailValue)
         setUserPassword(passwordValue)
     }
-
-
-    const PASSWORD_RULES = [
-        { id: "length", label: "At least 8 characters", test: (pw) => pw.length >= 8 },
-        { id: "upper", label: "At least One uppercase letter", test: (pw) => /[A-Z]/.test(pw) },
-        { id: "lower", label: "At least One lowercase letter", test: (pw) => /[a-z]/.test(pw) },
-        { id: "number", label: "At least One number", test: (pw) => /\d/.test(pw) },
-        { id: "special", label: "At least One special character", test: (pw) => /[^A-Za-z0-9]/.test(pw) },
-    ];
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -50,16 +49,16 @@ const Login = () => {
    
     return (
         <>
-         <section className="h-screen w-full flex flex-row bg-(--bg) overflow-hidden">
-                <div className="w-[55%] overflow-hidden rounded-lg flex flex-col items-center justify-center gap-10">
+         <section className="min-h-screen w-full flex flex-col-reverse md:flex-row bg-(--bg) overflow-hidden">
+                <div className="w-full flex-1 md:flex-none md:w-[55%] overflow-hidden rounded-lg flex flex-col items-center justify-center gap-10 py-12 md:py-10">
                     <div className="flex flex-col items-center gap-5">
-                        <h1 className="text-neutral-900 font-helvetica text-5xl font-bold tracking-tighter">
+                        <Reveal as="h1" delay={0.1} duration={1.2} className="text-neutral-900 font-helvetica text-4xl sm:text-5xl font-bold tracking-tighter">
                             Welcome Back
-                        </h1>
-                        <p className="text-xs tracking-tight">Don’t have an account? <span onClick={() => navigate("/Signup")} className="text-neutral-600 underline cursor-pointer">Join</span></p>
+                        </Reveal>
+                        <Reveal as="p" delay={0.2} className="text-xs tracking-tight">Don’t have an account? <span onClick={() => navigate("/Signup")} className="text-neutral-600 underline cursor-pointer">Join</span></Reveal>
                     </div> 
-                    <form className="space-y-6 w-full max-w-[70%]" method="POST" onSubmit={handleSubmit}>
-                            <div className="">
+                    <form className="space-y-6 w-full max-w-[88%] sm:max-w-[70%]" method="POST" onSubmit={handleSubmit}>
+                            <Reveal variant="fade" delay={0.3} className="">
                                 <label
                                     htmlFor="email"
                                     className=" text-slate-900 font-medium text-[13px] tracking-tight inline-block"
@@ -75,9 +74,9 @@ const Login = () => {
                                     required
                                     className="px-4 h-9 text-[13px] text-slate-900 rounded-none w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-orange-600 duration-300"
                                 />
-                            </div>
+                            </Reveal>
 
-                            <div>
+                            <Reveal variant="fade" delay={0.38}>
                                 <label
                                     htmlFor="password"
                                     className=" text-slate-900 font-medium text-[13px] tracking-tight inline-block"
@@ -96,9 +95,9 @@ const Login = () => {
                                 />
                                 {message && (<small className="text-[12px] text-red-700 tracking-tight">{message}</small>)}
 
-                            </div>
+                            </Reveal>
 
-                            <div className="flex items-start flex-wrap gap-2">
+                            <Reveal variant="fade" delay={0.46} className="flex items-start flex-wrap gap-2">
                                 <label className="flex items-center group has-[input:checked]:text-slate-100 ml-1">
                                 <input
                                     id="remember"
@@ -139,20 +138,20 @@ const Login = () => {
                                     >
                                     Forgot password?
                                 </a>
-                            </div>
+                            </Reveal>
 
-                            <button
+                            <Reveal as="button" variant="fade" delay={0.54}
                                 onClick={() => setFormValues(emailRef.current?.value, passwordRef.current?.value)}
                                 type="submit"
                                 className="h-10 w-full font-mono cursor-pointer bg-neutral-900 text-sm mt-5 font-bold tracking-wider text-white transition hover:bg-neutral-800"
                             >
                                 SIGN IN
-                            </button>
+                            </Reveal>
 
                     </form>
                 </div>
 
-                <div className="w-[45%] overflow-hidden rounded-none duration-500 bg-neutral-400">
+                <Reveal variant="clip" duration={1.3} className="w-full h-[32vh] md:w-[45%] md:h-screen md:sticky md:top-0 overflow-hidden rounded-none duration-500 bg-neutral-400">
                     <button
                         onClick={() => navigate("/")}
                         className="absolute m-4 shadow-md text-sm text-white border border-neutral-50/30 rounded-xs
@@ -163,7 +162,7 @@ const Login = () => {
                         <span>Go Back</span>
                     </button>
                     <img draggable="false" src={LoginImage} className="w-full h-full object-cover" alt="" />
-                </div>
+                </Reveal>
 
             </section>
         </>

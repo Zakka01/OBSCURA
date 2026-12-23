@@ -1,4 +1,5 @@
-import { ChevronLeft, ChevronRight, Ellipsis} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Reveal from "./Reveal";
 
 
 const Pagination = ({ page, setPage }) => {
@@ -6,7 +7,7 @@ const Pagination = ({ page, setPage }) => {
     const base = "size-9 items-center justify-center font-helvetica text-xs transition-colors hover:cursor-pointer";
 
     return (
-      <nav aria-label="Pagination" className="flex items-center gap-1">
+      <Reveal as="nav" variant="fade" aria-label="Pagination" className="flex items-center gap-1">
         <button
           onClick={() => page > 1 && setPage(page - 1)}
           className={`${base} inline-flex text-neutral-500 hover:bg-neutral-100`}
@@ -38,7 +39,7 @@ const Pagination = ({ page, setPage }) => {
         >
           <ChevronRight size={16} />
         </button>
-      </nav>
+      </Reveal>
     );
 }
 

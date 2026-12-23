@@ -3,10 +3,11 @@ import { useNavigate } from "react-router"
 import HomeIcon from "@/assets/homeicon.svg"
 
 import { useState } from "react";
+import Reveal from "@/components/Reveal";
 
-function Field({ label, name, type = "text", placeholder, value, onChange }) {
+function Field({ label, name, type = "text", placeholder, value, onChange, delay = 0 }) {
     return (
-        <div className="flex flex-col gap-2">
+        <Reveal variant="fade" delay={delay} className="flex flex-col gap-2">
             <label htmlFor={name} className="text-sm font-helvetica tracking-tight text-slate-900">
                 {label}
             </label>
@@ -20,7 +21,7 @@ function Field({ label, name, type = "text", placeholder, value, onChange }) {
                 required
                 className="h-9 w-full border font-helvetica border-slate-300 px-4 tracking-tight text-xs placeholder:text-neutral-400 focus:border-[#e25706] focus:outline-none"
             />
-        </div>
+        </Reveal>
     );
 }
 
@@ -45,18 +46,18 @@ function Form() {
     return (
         <form
             onSubmit={handleSubmit}
-            className="mx-auto flex w-full max-w-[80%] flex-col gap-6 p-8 font-mono"
+            className="mx-auto flex w-full sm:max-w-[80%] flex-col gap-6 px-6 py-8 sm:p-8 font-mono"
         >
 
-            <Field label="Email Address" name="email" type="email" placeholder="john@gmail.com" value={form.email} onChange={handleChange} />
+            <Field label="Email Address" name="email" type="email" placeholder="john@gmail.com" delay={0.3} value={form.email} onChange={handleChange} />
             <div className="grid grid-cols-2 gap-4">
-                <Field label="First Name" name="firstName" placeholder="John" value={form.firstName} onChange={handleChange} />
-                <Field label="Last Name" name="lastName" placeholder="Doe" value={form.lastName} onChange={handleChange} />
+                <Field label="First Name" name="firstName" placeholder="John" delay={0.38} value={form.firstName} onChange={handleChange} />
+                <Field label="Last Name" name="lastName" placeholder="Doe" delay={0.42} value={form.lastName} onChange={handleChange} />
             </div>
-            <Field label="Username" name="username" placeholder="johndoe" value={form.username} onChange={handleChange} />
-            <Field label="Password" name="password" type="password" placeholder="••••••••" value={form.password} onChange={handleChange} />
+            <Field label="Username" name="username" placeholder="johndoe" delay={0.46} value={form.username} onChange={handleChange} />
+            <Field label="Password" name="password" type="password" placeholder="••••••••" delay={0.54} value={form.password} onChange={handleChange} />
 
-            <div className="flex flex-col gap-4 items-center">
+            <Reveal variant="fade" delay={0.62} className="flex flex-col gap-4 items-center">
                 <button
                     type="submit"
                     className="h-10 w-full cursor-pointer bg-neutral-900 text-sm mt-5 font-bold tracking-wider text-white transition hover:bg-neutral-800"
@@ -64,21 +65,21 @@ function Form() {
                     SIGN UP
                 </button>
                 <p className="text-[14px] font-helvetica text-neutral-700 tracking-tight">By joining, you agree to the <span className="underline text-neutral-600">Terms</span> and <span className="underline text-neutral-600">Privacy Policy</span></p>
-            </div>
+            </Reveal>
         </form>
     );
 }
 
 
-const signup = () => {
+const SignUp = () => {
 
     const navigate = useNavigate()
 
     return (
         <>
-            <section className="h-screen w-full flex flex-row bg-(--bg) overflow-hidden">
+            <section className="min-h-screen w-full flex flex-col md:flex-row bg-(--bg) overflow-hidden">
 
-                <div className="relative w-[45%] overflow-hidden rounded-none duration-500 bg-neutral-400">
+                <Reveal variant="clip" duration={1.3} className="relative w-full h-[28vh] md:w-[45%] md:h-screen md:sticky md:top-0 overflow-hidden rounded-none duration-500 bg-neutral-400">
                     <img draggable="false" src={image} className="w-full h-full object-cover" alt="" />
                      <button
                         onClick={() => navigate("/")}
@@ -89,14 +90,14 @@ const signup = () => {
                         <img src={HomeIcon} className="h-3.5 mb-0.5 invert" alt="" />
                         <span>Go Back</span>
                     </button>
-                </div>
+                </Reveal>
 
-                <div className="w-[55%] overflow-hidden rounded-lg flex flex-col items-center py-20">
+                <div className="w-full flex-1 md:flex-none md:w-[55%] overflow-hidden rounded-lg flex flex-col items-center py-12 md:py-20">
                     <div className="flex flex-col items-center gap-5">
-                        <h1 className="text-neutral-900 font-helvetica text-5xl font-bold tracking-tighter">
+                        <Reveal as="h1" delay={0.1} duration={1.2} className="text-neutral-900 font-helvetica text-4xl sm:text-5xl font-bold tracking-tighter">
                             Join Obscura
-                        </h1>
-                        <p className="text-xs tracking-tight">Already have an account? <span onClick={() => navigate("/Login")} className="text-neutral-600 underline cursor-pointer">Login</span></p>
+                        </Reveal>
+                        <Reveal as="p" delay={0.2} className="text-xs tracking-tight">Already have an account? <span onClick={() => navigate("/Login")} className="text-neutral-600 underline cursor-pointer">Login</span></Reveal>
                     </div> 
                     <Form/>
                 </div>
@@ -105,4 +106,4 @@ const signup = () => {
     )
 }
 
-export default signup
+export default SignUp
