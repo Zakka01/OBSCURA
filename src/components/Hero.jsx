@@ -39,7 +39,12 @@ const Hero = () => {
         setPage(1)
     }
 
+    // scroll to the search bar only when the page actually changes, not on mount
+    // (on mount this smooth scroll would beat the "jump to top" below)
+    const prevPage = useRef(page)
     useEffect(() => {
+        if (prevPage.current === page) return
+        prevPage.current = page
         scrollToTarget(ContainerRef.current);
     }, [page])
 

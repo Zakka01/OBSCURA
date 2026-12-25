@@ -95,6 +95,7 @@ export default function Reveal({
     bleed = "0.2em",
     blur = 16,
     amount = 0.15,
+    ease = EASE,
     show,
     style,
     ...rest
@@ -110,7 +111,7 @@ export default function Reveal({
 
     let anim = {};
     if (!done) {
-        const t = (props) => props.map((p) => `${p} ${duration}s ${EASE} ${delay}s`).join(", ");
+        const t = (props) => props.map((p) => `${p} ${duration}s ${ease} ${delay}s`).join(", ");
 
         if (variant === "up-inline") {
             // For inline <span>s: moves with relative `top` instead of a

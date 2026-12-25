@@ -29,7 +29,7 @@ const NAV_LINKS = [
 
 
 
-const Nav = () => {
+const Nav = ({ ease }) => {
 
     const navigate = useNavigate()
     const location = useLocation()
@@ -60,25 +60,25 @@ const Nav = () => {
                         <div className="flex flex-row gap-5 items-center"> 
 
                             {/* logo */}
-                            <Reveal as="img" onClick={() => navigate("/")} className="h-6 w-6 cursor-pointer" src={un} alt="" />
+                            <Reveal ease={ease} as="img" onClick={() => navigate("/")} className="h-6 w-6 cursor-pointer" src={un} alt="" />
 
-                            <Reveal as="h3" delay={0.05}>/</Reveal>
+                            <Reveal ease={ease} as="h3" delay={0.05}>/</Reveal>
                             <ul className="flex text-neutral-800 flex-row items-center justify-center gap-5 text-[12px] lg:text-[10px] xl:text-[11px]">
                                 {NAV_LINKS.map((item, i) => (
-                                    <Reveal as="li" delay={0.1 + i * 0.05} key={item.id} onClick={() => navigate(item.link)} className="cursor-pointer text-neutral-900 hover:text-(--orange-primary) divide-neutral-300" >{item.where}</Reveal>
+                                    <Reveal ease={ease} as="li" delay={0.1 + i * 0.05} key={item.id} onClick={() => navigate(item.link)} className="cursor-pointer text-neutral-900 hover:text-(--orange-primary) divide-neutral-300" >{item.where}</Reveal>
                                 ))}
                             </ul>
                         </div>
 
                                 
                         <div className="flex flex-row justify-end gap-3 items-center text-[12px]">
-                            <Reveal as="button" delay={0.3} bleed="0.5em"
+                            <Reveal ease={ease} as="button" delay={0.3} bleed="0.5em"
                                 onClick={() => {navigate("/Login")}}
                                 className="bg-(--orange-primary) uppercase shadow-2xl px-6 py-2 cursor-pointer hover:bg-(--orange-hover) text-neutral-100 duration-200">
                                     Log In
                             </Reveal>
                             
-                            <Reveal as="button" delay={0.35} bleed="0.5em"
+                            <Reveal ease={ease} as="button" delay={0.35} bleed="0.5em"
                              onClick={handleSubmitImage}
                              className="px-4 py-2 text-neutral-900 font-medium cursor-pointer border border-neutral-900 flex flex-row
                                         justify-center items-center gap-2 hover:opacity-60 duration-200 uppercase">
@@ -99,14 +99,15 @@ const Nav = () => {
 
                         <div className="flex justify-start"> 
                             {/* logo */}
-                            <Reveal as="img" onClick={() => go("/")} className="h-6 w-6 cursor-pointer" src={un} alt="" />
+                            <Reveal ease={ease} as="img" onClick={() => go("/")} className="h-6 w-6 cursor-pointer" src={un} alt="" />
 
                         </div>
 
                                 
                         <div className="flex justify-end items-center gap-2 text-[10px]">
-                             <Reveal as="button" delay={0.1} bleed="0.5em" onClick={() => go("/Login")} className="bg-(--orange-primary) px-5 py-2 text-(--text) cursor-pointer hover:text-neutral-100 duration-700">Log In</Reveal>
+                             <Reveal ease={ease} as="button" delay={0.1} bleed="0.5em" onClick={() => go("/Login")} className="bg-(--orange-primary) px-5 py-2 text-(--text) cursor-pointer hover:text-neutral-100 duration-700">Log In</Reveal>
                              <Reveal
+                                ease={ease}
                                 as="button"
                                 delay={0.15}
                                 bleed="0.5em"

@@ -44,9 +44,24 @@ const MasonryGallery = (props) => {
 
     const markLoaded = (id) => setLoaded((prev) => (prev.has(id) ? prev : new Set(prev).add(id)))
 
+    // The gallery (skeletons included) enters after the page's header, once:
+    // hidden on mount, faded in after revealDelay. Not used inside the popup.
+    const [entered, setEntered] = useState(false)
+    const [enterDelay] = useState(props.revealDelay ?? 0)
+    useEffect(() => {
+        if (!gateOpen || entered) return
+        // next frame, so the hidden state is painted first and the fade runs
+        const id = requestAnimationFrame(() => setEntered(true))
+        return () => cancelAnimationFrame(id)
+    }, [gateOpen, entered])
+    const enterStyle = props.isPopupOpened ? undefined : {
+        opacity: entered ? 1 : 0,
+        transition: `opacity 0.6s ease ${enterDelay}s`,
+    }
+
     return (
         <div className="w-full sm:max-h-[300rem] md:max-h-[370rem] lg:max-h-[430rem] xl:max-h-[250rem] overflow-hidden mb-20 mask-[linear-gradient(to_bottom,black_95%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_95%,transparent_100%)]">
-            <div className="w-full columns-1 sm:columns-2 xl:columns-3 3xl:columns-4 gap-4">
+            <div className="w-full columns-1 sm:columns-2 xl:columns-3 3xl:columns-4 gap-4" style={enterStyle}>
 
                 {props.loading ? (
                     Array.from({ length: 21 }).map((_, index) => (
