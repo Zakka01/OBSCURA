@@ -1,52 +1,55 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import LoginImage from "@/assets/LoginImage.jpg"
-import HomeIcon from "@/assets/homeicon.svg"
-import Reveal from "@/components/Reveal";
-
-const PASSWORD_RULES = [
-    { id: "length", label: "At least 8 characters", test: (pw) => pw.length >= 8 },
-    { id: "upper", label: "At least One uppercase letter", test: (pw) => /[A-Z]/.test(pw) },
-    { id: "lower", label: "At least One lowercase letter", test: (pw) => /[a-z]/.test(pw) },
-    { id: "number", label: "At least One number", test: (pw) => /\d/.test(pw) },
-    { id: "special", label: "At least One special character", test: (pw) => /[^A-Za-z0-9]/.test(pw) },
-];
 
 
 const Login = () => {
 
     const navigate = useNavigate()
-    const [userEmail, setUserEmail] = useState("")
-    const [userPassword, setUserPassword] = useState("")
     const [message, setMessage] = useState("")
 
     const emailRef = useRef()
     const passwordRef = useRef()
 
-    const setFormValues = (emailValue, passwordValue) => {
-        setUserEmail(emailValue)
-        setUserPassword(passwordValue)
+
+    async function createLoginRequest(email, password) {
+        const response = await fetch("http://127.0.0.1:8000/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify( {email, password} )
+        })
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`)
+        }
+
+        return await response.json()
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!userPassword){
-            setMessage("")
+        const email = emailRef.current.value;
+        const password = passwordRef.current.value;
+
+        if (!email || !password){
+            setMessage("Enter your email and password.");
             return
         }
 
-        const failedTest = PASSWORD_RULES.find((rule) => !rule.test(userPassword))
-
-        if (failedTest) {
-            setMessage(`Use 8+ characters with A–Z, a–z, 0–9, and a symbol (!@#$%^&*).`) 
-            return;
-        }
-        console.log("Submitting:", userPassword);
+        try{
+            await createLoginRequest(email, password);
+            setMessage("");
+            navigate("/");
+        } catch (err) {
+            console.error(err);
+            setMessage("Login failed. Check your details and try again.");
+        }}
     }
 
 
-   
+
     return (
         <>
          <section className="min-h-screen w-full flex flex-col-reverse md:flex-row bg-(--bg) overflow-hidden">
@@ -57,7 +60,9 @@ const Login = () => {
                         </Reveal>
                         <Reveal as="p" delay={0.2} className="text-xs tracking-tight">Don’t have an account? <span onClick={() => navigate("/Signup")} className="text-neutral-600 underline cursor-pointer">Join</span></Reveal>
                     </div> 
-                    <form className="space-y-6 w-full max-w-[88%] sm:max-w-[70%]" method="POST" onSubmit={handleSubmit}>
+                    <form 
+                        onSubmit={handleSubmit}
+                        className="space-y-6 w-full max-w-[88%] sm:max-w-[70%]" method="POST">
                             <Reveal variant="fade" delay={0.3} className="">
                                 <label
                                     htmlFor="email"
@@ -141,7 +146,7 @@ const Login = () => {
                             </Reveal>
 
                             <Reveal as="button" variant="fade" delay={0.54}
-                                onClick={() => setFormValues(emailRef.current?.value, passwordRef.current?.value)}
+                                onSubmit = {handleSubmit()}
                                 type="submit"
                                 className="h-10 w-full font-mono cursor-pointer bg-neutral-900 text-sm mt-5 font-bold tracking-wider text-white transition hover:bg-neutral-800"
                             >
@@ -167,6 +172,6 @@ const Login = () => {
             </section>
         </>
 
-)};
+);
 
 export default Login;

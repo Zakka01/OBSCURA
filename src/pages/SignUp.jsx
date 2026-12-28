@@ -1,9 +1,20 @@
 import image from "@/assets/sign.jpg"
 import { useNavigate } from "react-router"
-import HomeIcon from "@/assets/homeicon.svg"
-
 import { useState } from "react";
+import HomeIcon from "@/assets/homeicon.svg"
 import Reveal from "@/components/Reveal";
+
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PASSWORD_RULES = [
+    { id: "length", label: "At least 8 characters", test: (pw) => pw.length >= 8 },
+    { id: "upper", label: "At least One uppercase letter", test: (pw) => /[A-Z]/.test(pw) },
+    { id: "lower", label: "At least One lowercase letter", test: (pw) => /[a-z]/.test(pw) },
+    { id: "number", label: "At least One number", test: (pw) => /\d/.test(pw) },
+    { id: "special", label: "At least One special character", test: (pw) => /[^A-Za-z0-9]/.test(pw) },
+];
+
+
 
 function Field({ label, name, type = "text", placeholder, value, onChange, delay = 0 }) {
     return (
@@ -25,7 +36,13 @@ function Field({ label, name, type = "text", placeholder, value, onChange, delay
     );
 }
 
+
+
 function Form() {
+
+    const [emailMessage, setEmailMessage] = useState("")
+    const [passwordMessage, setPasswordMessage] = useState("")
+
     const [form, setForm] = useState({
         firstName: "",
         lastName: "",
@@ -34,14 +51,63 @@ function Form() {
         password: "",
     });
 
+
+    async function createSignReq() {
+        const response = await fetch("http://127.0.0.1:8000/auth/register", {
+            method: "POST",
+            headers:{
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(form)
+        })
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`)
+        }
+
+        return await response.json()
+    }
+
+
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+
+    const cleanForm = {
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        email: form.email.trim(),
+        username: form.username.trim(),
+        password: form.password.trim(),
+    }
+
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(form);
+
+        setEmailMessage("");
+        setPasswordMessage("");
+
+        if (!EMAIL_REGEX.test(cleanForm.email)) {
+            setEmailMessage("Enter a valid email, like name@gmail.com.");
+            return;
+        }
+
+        if (!PASSWORD_RULES.every((rule) => rule.test(cleanForm.password))){
+            setPasswordMessage("Use 8+ characters with A–Z, a–z, 0–9, and a symbol (!@#$%^&*).")
+            return
+        }
+
+        try {
+            await createSignReq();
+        } catch (err) {
+            console.error(err);
+        }
     };
+    
+
+
 
     return (
         <form

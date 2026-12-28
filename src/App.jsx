@@ -11,6 +11,7 @@ import { setLenis } from "./lib/lenis";
 import ImagesPage from "./pages/ImagesPage"
 import Login from "./pages/Login"
 import SignUp from "./pages/SignUp"
+import UserPage from "./pages/UserPage"
 
 function App() {
   const location = useLocation();
@@ -49,6 +50,7 @@ function App() {
 
           <Route path="/Login" element={<Login />} />
           <Route path="/Signup" element={<SignUp />} />
+          <Route path="/User" element={<UserPage />} />
           <Route path="/Images/:imageSlug"element={<PopUp />} />
 
           <Route path="/Images/Wallpapers" element={<ImagesPage type={"wallpapers"} />} />
