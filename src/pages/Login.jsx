@@ -45,7 +45,7 @@ const Login = () => {
         } catch (err) {
             console.error(err);
             setMessage("Login failed. Check your details and try again.");
-        }}
+        }
     }
 
 
@@ -172,6 +172,6 @@ const Login = () => {
             </section>
         </>
 
-);
+)};
 
 export default Login;
